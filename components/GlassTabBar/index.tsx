@@ -4,6 +4,7 @@ import { useRouter } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import React from "react";
 import { Dimensions, Image, Pressable, StyleSheet, View } from "react-native";
+import PressFX from '../PressFX';
 
 const { width: SCREEN_W, height: SCREEN_H } = Dimensions.get("window");
 
@@ -114,19 +115,22 @@ export default function GlassTabBar({ state }: BottomTabBarProps) {
         const { left, bottom } = placeInPad(x, y, s);
         const focused = current === route;
         return (
-          <Pressable
+          <PressFX
             key={route}
-            accessibilityLabel={route}
-            onPress={() => router.navigate(`/${route}`)}
             style={[styles.absCenter, { left, bottom, width: s, height: s }]}
+            pressedTintAlpha={0.06}
+            haptic="selection"
+            onPress={() => router.navigate(`/${route}`)}
             hitSlop={12}
           >
-            <Image
-              source={img}
-              style={{ width: s, height: s, opacity: INACTIVE_OPACITY }}
-              resizeMode="contain"
-            />
-          </Pressable>
+            <View style={{ alignItems: 'center' }}>
+              <Image
+                source={img}
+                style={{ width: s, height: s, opacity: INACTIVE_OPACITY }}
+                resizeMode="contain"
+              />
+            </View>
+          </PressFX>
         );
       })}
 
@@ -135,18 +139,21 @@ export default function GlassTabBar({ state }: BottomTabBarProps) {
         const s = PLUS.size * PLUS.scale;
         const { left, bottom } = placeInPad(PLUS.x, PLUS.y, s);
         return (
-          <Pressable
-            accessibilityLabel="quickc-action"
-            onPress={() => router.navigate("/quickc")}
+          <PressFX
             style={[styles.absCenter, { left, bottom, width: s, height: s }]}
+            pressedTintAlpha={0.15}
+            haptic="medium"
+            onPress={() => router.navigate("/quickc")}
             hitSlop={14}
           >
-            <Image
-              source={A.plus}
-              style={{ width: s, height: s }}
-              resizeMode="contain"
-            />
-          </Pressable>
+            <View style={{ alignItems: 'center' }}>
+              <Image
+                source={A.plus}
+                style={{ width: s, height: s }}
+                resizeMode="contain"
+              />
+            </View>
+          </PressFX>
         );
       })()}
     </View>
@@ -155,7 +162,7 @@ export default function GlassTabBar({ state }: BottomTabBarProps) {
 
 const styles = StyleSheet.create({
   wrap: { position: "absolute", left: 0, right: 0, bottom: 0 },
-  padImg: { position: "absolute", overflow: "hidden" },
+  padImg: { position: "absolute" },
   absCenter: {
     position: "absolute",
     alignItems: "center",
